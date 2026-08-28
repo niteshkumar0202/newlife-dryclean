@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://newlife-dryclean-etrw8hs6d-nitesh-kumar1.vercel.app";
+  "https://www.newlifedryclean.com";
 
 export const BUSINESS_NAME = "NewLife Dryclean";
 export const BUSINESS_PHONE = "+919507111333";
