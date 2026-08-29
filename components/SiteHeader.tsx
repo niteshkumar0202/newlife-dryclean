@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import MobileNav from "@/components/MobileNav";
@@ -7,8 +8,15 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-[#ffffff]/95 text-[#172033] backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="font-serif text-xl font-semibold tracking-wide">
-          NewLife <span className="text-[#16835F]">Dryclean</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/newlife-logo-cropped.jpeg"
+            alt="NewLife Technology Cleaning"
+            width={180}
+            height={70}
+            priority
+            className="h-12 w-auto object-contain sm:h-14"
+          />
         </Link>
         <div className="flex items-center gap-2">
           <a
