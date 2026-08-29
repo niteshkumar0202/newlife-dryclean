@@ -1,3 +1,6 @@
+
+import BackgroundBubbles from "@/components/BackgroundBubbles";
+import FloatingPickupBubble from "@/components/FloatingPickupBubble";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -50,7 +53,7 @@ export default function Home(){
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replace(/</g,"\\u003c")}}/>
     <SiteHeader/>
-    <main className="bg-white text-[#172033]">
+    <main className="relative z-10 text-[#172033]">
       <section className="relative overflow-hidden bg-[#FFFCF5] px-6 py-20 sm:px-8 lg:py-24">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(107,124,74,.12),transparent_35%),radial-gradient(circle_at_12%_90%,rgba(201,168,104,.12),transparent_30%)]"/>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
@@ -238,7 +241,10 @@ export default function Home(){
           <a href="https://wa.me/919507111333" target="_blank" rel="noopener noreferrer" className="rounded-md border border-white/60 px-7 py-3.5 text-sm font-bold">WhatsApp Us</a>
         </div>
       </section>
+      <FloatingPickupBubble />
+      
     </main>
+    <BackgroundBubbles />
     <SiteFooter/>
     <FloatingActions/>
   </>
