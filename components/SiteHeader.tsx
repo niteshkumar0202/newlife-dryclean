@@ -49,6 +49,7 @@ export default function SiteHeader() {
 
 
         <div className="hidden items-center gap-7 text-sm text-[#172033]/65 lg:flex">
+          <Link href="/" className="transition hover:text-[#16835F]">Home</Link>
           <Link href="/services" className="transition hover:text-[#16835F]">Services</Link>
           <Link href="/#process" className="transition hover:text-[#16835F]">How It Works</Link>
           <Link href="/#results" className="transition hover:text-[#16835F]">Results</Link>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const links = [
+  ["Home", "/"],
   ["Services", "/services"],
   ["About", "/about"],
   ["Before & After", "/#results"],
