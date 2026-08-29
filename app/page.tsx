@@ -23,11 +23,11 @@ const services = [
 ];
 
 const steps = [
-  ["01","Book","Request pickup through the website or WhatsApp."],
-  ["02","Pickup","Our team confirms availability and pickup details."],
-  ["03","Care","Garments are processed according to service and fabric needs."],
-  ["04","Quality Check","Finished garments are reviewed before packing."],
-  ["05","Return","Clean garments are returned or prepared for branch collection."],
+  { no: "01", title: "Booking", image: "/how-it-works/booking.png", alt: "Book a NewLife Dryclean pickup through the website or WhatsApp" },
+  { no: "02", title: "Pickup", image: "/how-it-works/pickup.png", alt: "NewLife Dryclean pickup team collecting garments from a customer" },
+  { no: "03", title: "Care", image: "/how-it-works/care.png", alt: "Professional garment cleaning and fabric care at NewLife Dryclean" },
+  { no: "04", title: "Quality Check", image: "/how-it-works/quality-check.png", alt: "NewLife Dryclean team inspecting a finished garment before packing" },
+  { no: "05", title: "Return", image: "/how-it-works/return.png", alt: "Clean garments being returned to a NewLife Dryclean customer" },
 ];
 
 const faqs = [
@@ -131,13 +131,27 @@ export default function Home(){
         <div className="mx-auto max-w-7xl text-center">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#16835F]">How It Works</p>
           <h2 className="mt-3 font-serif text-4xl font-semibold text-[#173F35]">From pickup to fresh return.</h2>
-          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map(([no,title,text])=><div key={no}>
-              <div className="mx-auto grid h-9 w-9 place-items-center rounded-full bg-[#16835F] font-serif text-xs text-white">{no}</div>
-              <h3 className="mt-4 font-semibold text-[#173F35]">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#53657A]">{text}</p>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+            {steps.map((step,index)=><div key={step.no} className="relative min-w-0">
+              <div className="group overflow-hidden rounded-2xl border border-[#173F35]/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="relative aspect-[1.08/1] w-full overflow-hidden bg-white">
+                  <Image
+                    src={step.image}
+                    alt={step.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-contain transition duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+              </div>
+              {index < steps.length-1 && <div className="pointer-events-none flex justify-center py-3 lg:absolute lg:-right-4 lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:py-0">
+                <div className="grid h-8 w-8 place-items-center rounded-full border border-[#16835F]/20 bg-[#FFFCF5] text-[#16835F] shadow-sm">
+                  <ArrowRight size={17} className="rotate-90 lg:rotate-0"/>
+                </div>
+              </div>}
             </div>)}
           </div>
+          <p className="mx-auto mt-8 max-w-2xl text-sm leading-7 text-[#53657A]">Book your pickup, hand over your garments, let our team care for them, complete a quality check, and receive them fresh and ready to wear.</p>
         </div>
       </section>
 
