@@ -6,8 +6,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
-    desktopImage: "/home-carousel/slide-1-premium-care.png",
-    mobileImage: "/home-carousel/slide-1-premium-care-mobile.png",
+    desktopImage: "/home-carousel/slide-1-premium-care.webp",
+    mobileImage: "/home-carousel/slide-1-premium-care-mobile.webp",
     alt: "Premium garment care in Ranchi by NewLife Dryclean",
   },
 ];
@@ -34,7 +34,10 @@ export default function HomeHeroCarousel() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#F7F2E8]">
+    <section
+      className="relative overflow-hidden bg-[#F7F2E8]"
+      aria-label="NewLife Dryclean promotions"
+    >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* MOBILE */}
         <div className="relative w-full sm:hidden">
@@ -43,9 +46,9 @@ export default function HomeHeroCarousel() {
             alt={slides[current].alt}
             width={1080}
             height={1920}
-            priority
+            priority={current === 0}
             sizes="100vw"
-            className="h-auto w-full object-contain"
+            className="h-auto w-full"
           />
         </div>
 
@@ -56,9 +59,9 @@ export default function HomeHeroCarousel() {
             alt={slides[current].alt}
             width={1664}
             height={936}
-            priority
-            sizes="100vw"
-            className="h-auto w-full object-contain"
+            priority={current === 0}
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="h-auto w-full"
           />
         </div>
 
@@ -68,7 +71,7 @@ export default function HomeHeroCarousel() {
               type="button"
               onClick={previousSlide}
               aria-label="Previous slide"
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#173F35] shadow-md backdrop-blur transition hover:bg-white sm:left-5"
+              className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#173F35] shadow-md backdrop-blur transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#16835F] sm:left-5"
             >
               <ChevronLeft size={22} />
             </button>
@@ -77,7 +80,7 @@ export default function HomeHeroCarousel() {
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#173F35] shadow-md backdrop-blur transition hover:bg-white sm:right-5"
+              className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#173F35] shadow-md backdrop-blur transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#16835F] sm:right-5"
             >
               <ChevronRight size={22} />
             </button>
@@ -89,6 +92,7 @@ export default function HomeHeroCarousel() {
                   type="button"
                   onClick={() => setCurrent(index)}
                   aria-label={`Go to slide ${index + 1}`}
+                  aria-current={current === index ? "true" : undefined}
                   className={`h-2.5 rounded-full shadow-sm transition-all ${
                     current === index
                       ? "w-7 bg-[#16835F]"
