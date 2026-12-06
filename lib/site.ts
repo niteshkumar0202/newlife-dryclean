@@ -1,13 +1,14 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.newlifedryclean.com";
+// Keep production SEO URLs on the verified custom domain. A stale hosting
+// environment variable must not make canonical, Open Graph, schema, sitemap,
+// or robots URLs point back to the Vercel deployment URL.
+export const SITE_URL = "https://www.newlifedryclean.com";
+export const GOOGLE_BUSINESS_URL =
+  "https://share.google/DIuXA279ZX9aseiSY";
 
 export const BUSINESS_NAME = "NewLife Dryclean";
 export const BUSINESS_PHONE = "+919507111333";
 export const DISPLAY_PHONE = "9507111333";
 export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.replace("+", "")}`;
-export const GOOGLE_BUSINESS_URL =
-  "https://www.google.com/maps/search/?api=1&query=NewLife+Dryclean+Shrilok+Complex+Ranchi";
 
 export const services = [
   {
@@ -41,6 +42,8 @@ export const services = [
     icon: "👰",
   },
 ];
+
+
 
 export const branches = [
   {
