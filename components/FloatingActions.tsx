@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Phone, ShoppingBag } from "lucide-react";
+import { MessageCircle, Phone, ShoppingBag, Sparkles } from "lucide-react";
 
 export default function FloatingActions() {
   return (
@@ -8,9 +8,17 @@ export default function FloatingActions() {
 
       <a
         href="tel:+919507111333"
-        className="flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-3 text-xs font-semibold text-gray-700"
+        className="flex flex-col items-center justify-center gap-1 rounded-xl bg-[#FFF7DF] px-2 py-3 text-xs font-semibold text-[#B42318] ring-1 ring-[#EBCB77]/45"
       >
-        <Phone size={19} className="text-emerald-600" />
+        <span className="relative grid h-8 w-8 place-items-center rounded-full bg-[#B42318] text-white shadow-sm">
+          <Phone size={17} />
+          <Sparkles
+            size={12}
+            strokeWidth={2.5}
+            className="absolute -right-2 -top-2 text-[#C99A2E]"
+            aria-hidden="true"
+          />
+        </span>
         Call
       </a>
 

@@ -17,39 +17,114 @@ const bubbles = [
   { left: "96%", size: 24, delay: "4s", duration: "10s" },
 ];
 
+const snowflakes = [
+  { left: "4%", size: 13, delay: "0s", duration: "6.8s" },
+  { left: "12%", size: 18, delay: "1.4s", duration: "7.4s" },
+  { left: "21%", size: 11, delay: "2.2s", duration: "6.2s" },
+  { left: "31%", size: 16, delay: "0.8s", duration: "7.8s" },
+  { left: "42%", size: 12, delay: "3s", duration: "6.6s" },
+  { left: "53%", size: 19, delay: "1.8s", duration: "7.2s" },
+  { left: "64%", size: 13, delay: "2.8s", duration: "6.4s" },
+  { left: "75%", size: 17, delay: "0.4s", duration: "7.6s" },
+  { left: "86%", size: 12, delay: "2.4s", duration: "6.9s" },
+  { left: "94%", size: 15, delay: "1s", duration: "7.1s" },
+];
+
 export default function BackgroundBubbles() {
-  const [visible, setVisible] = useState(true);
+  const [phase, setPhase] = useState<"snow" | "bubbles" | "done">("snow");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-    }, 10000);
+    const snowTimer = setTimeout(() => setPhase("bubbles"), 7000);
+    const hideTimer = setTimeout(() => setPhase("done"), 17000);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(snowTimer);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
-  if (!visible) return null;
+  if (phase === "done") return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
-      {bubbles.map((bubble, index) => (
-        <span
-          key={index}
-          className="bubble-3d"
-          style={{
-            left: bubble.left,
-            width: `${bubble.size}px`,
-            height: `${bubble.size}px`,
-            animationDelay: bubble.delay,
-            animationDuration: bubble.duration,
-          }}
-        >
-          <span className="bubble-highlight" />
-          <span className="bubble-glow" />
-        </span>
-      ))}
+      {phase === "snow" && (
+        <div className="snowfall-layer" aria-hidden="true">
+          {snowflakes.map((flake, index) => (
+            <span
+              key={index}
+              className="snowflake"
+              style={{
+                left: flake.left,
+                fontSize: `${flake.size}px`,
+                animationDelay: flake.delay,
+                animationDuration: flake.duration,
+              }}
+            >
+              ❄
+            </span>
+          ))}
+        </div>
+      )}
+
+      {phase === "bubbles" && (
+        <>
+          {bubbles.map((bubble, index) => (
+            <span
+              key={index}
+              className="bubble-3d"
+              style={{
+                left: bubble.left,
+                width: `${bubble.size}px`,
+                height: `${bubble.size}px`,
+                animationDelay: bubble.delay,
+                animationDuration: bubble.duration,
+              }}
+            >
+              <span className="bubble-highlight" />
+              <span className="bubble-glow" />
+            </span>
+          ))}
+        </>
+      )}
 
       <style jsx>{`
+        .snowfall-layer {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 65%);
+        }
+
+        .snowflake {
+          position: absolute;
+          top: -2rem;
+          color: rgba(255, 255, 255, 0.92);
+          line-height: 1;
+          text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(23, 63, 53, 0.24);
+          animation-name: fallSnow;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform, opacity;
+        }
+
+        @keyframes fallSnow {
+          0% {
+            transform: translate3d(0, -8vh, 0) rotate(0deg);
+            opacity: 0;
+          }
+          12% {
+            opacity: 0.92;
+          }
+          50% {
+            transform: translate3d(22px, 52vh, 0) rotate(180deg);
+            opacity: 0.84;
+          }
+          100% {
+            transform: translate3d(-18px, 112vh, 0) rotate(360deg);
+            opacity: 0;
+          }
+        }
+
         .bubble-3d {
           position: absolute;
           bottom: -140px;
@@ -159,6 +234,10 @@ export default function BackgroundBubbles() {
         }
 
         @media (prefers-reduced-motion: reduce) {
+          .snowfall-layer {
+            display: none;
+          }
+
           .bubble-3d {
             display: none;
           }
