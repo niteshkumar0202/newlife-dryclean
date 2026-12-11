@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import MobileNav from "@/components/MobileNav";
-import { DISPLAY_PHONE } from "@/lib/site";
+import ChristmasBadge from "@/components/ChristmasBadge";
 
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-[#ffffff]/95 text-[#172033] backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="relative flex items-center">
           <Image
             src="/newlife-logo-cropped.jpeg"
             alt="NewLife Technology Cleaning"
@@ -17,6 +17,7 @@ export default function SiteHeader() {
             priority
             className="h-12 w-auto object-contain sm:h-14"
           />
+          <ChristmasBadge compact className="absolute -right-2 -top-1 sm:-right-3 sm:top-0" />
         </Link>
         <div className="flex items-center gap-2">
           <a

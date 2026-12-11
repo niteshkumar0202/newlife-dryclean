@@ -22,6 +22,7 @@ import PickupForm from "@/components/PickupForm";
 import BeforeAfter from "@/components/BeforeAfter";
 import PricingEstimator from "@/components/PricingEstimator";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
+import ChristmasBadge, { ChristmasCelebrationMark } from "@/components/ChristmasBadge";
 
 import {
   GOOGLE_BUSINESS_URL,
@@ -160,6 +161,35 @@ export default function Home() {
       <div className="sm:hidden">
         <HomeHeroCarousel />
       </div>
+
+      <section
+        aria-label="Christmas celebrations"
+        className="border-y border-[#E8C98D] bg-gradient-to-r from-[#FFF7DF] via-[#FFFDF8] to-[#FFE8E8] px-6 py-4 sm:px-8"
+      >
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <ChristmasCelebrationMark />
+            <div>
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#B42318]">
+                  Christmas celebrations
+                </p>
+                <ChristmasBadge />
+              </div>
+              <p className="mt-1 text-sm text-[#173F35]/75">
+                Fresh, festive care for every Christmas outfit.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="#pickup"
+            className="inline-flex items-center gap-2 rounded-full bg-[#B42318] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#8F1D16]"
+          >
+            Book festive care
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </section>
 
       <main className="relative z-10 text-[#172033]">
         {/* DESKTOP / TABLET HERO */}
@@ -358,8 +388,9 @@ export default function Home() {
                   </div>
 
                   <div className="p-7">
-                    <div className="grid h-12 w-12 place-items-center rounded-full bg-[#DDF7F2] text-[#16835F]">
+                    <div className="relative grid h-12 w-12 place-items-center rounded-full bg-[#DDF7F2] text-[#16835F]">
                       <Icon size={20} />
+                      <ChristmasBadge compact className="absolute -right-3 -top-3" />
                     </div>
 
                     <h3 className="mt-5 font-serif text-xl font-semibold text-[#173F35]">
