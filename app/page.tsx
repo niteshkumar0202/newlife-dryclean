@@ -23,6 +23,7 @@ import BeforeAfter from "@/components/BeforeAfter";
 import PricingEstimator from "@/components/PricingEstimator";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import ChristmasBadge, { ChristmasCelebrationMark } from "@/components/ChristmasBadge";
+import ChristmasWelcome from "@/components/ChristmasWelcome";
 
 import {
   GOOGLE_BUSINESS_URL,
@@ -156,6 +157,7 @@ export default function Home() {
       />
 
       <SiteHeader />
+      <ChristmasWelcome />
 
       {/* MOBILE HERO CAROUSEL */}
       <div className="sm:hidden">
